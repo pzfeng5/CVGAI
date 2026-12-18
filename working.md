@@ -94,7 +94,7 @@ CVGAI（开源多 AI 协作 Android 平台）M0–M8 全部开发完成并通过
 
 ## 7 待拍板三件事（均已处理）
 
-1 **GitHub 公开仓库**：✅ 已创建并推送 → `https://github.com/e290657/CVGAI`（public，Apache-2.0）。推送前已清库：无 jks/apk/密钥入库，`build.gradle.kts` 硬编码口令已移除。
+1 **GitHub 公开仓库**：✅ 已创建并推送 → `https://github.com/pzfeng5/CVGAI`（public，Apache-2.0）。推送前已清库：无 jks/apk/密钥入库，`build.gradle.kts` 硬编码口令已移除。
 2 **真机回归**：已在 NO2（荣耀 30S / Android 10 / `QKX4C20416003830`）跑两轮。新签名 release 安装成功；12 页面状态全部 PASS（0 缺标签、0 小触控目标）；腾讯 `/models` 真机成功，发送 `Reply only: OK` 收到 AI `OK`。首轮发现的“结束后误报网络不可用”已修复，第二轮复验为“回复完成”且无网络错误。原 `walk.py` 在大字体真机上需持续同向滚动与零尺寸节点过滤；本轮仅临时运行器适配，未改巡检脚本。
 3 **正式签名密钥**：✅ 已处理。重建 `code\converge-mvp\app\cvgai-release.jks`（RSA 2048、有效期 10000 天、别名 `cvgai`，SHA-256 `0B:AA:AE:ED:76:2B:A5:88:89:D7:AF:49:E6:C4:A6:BA:97:D9:E3:DB:CF:2E:89:D3:B6:F2:69:E0:66:74:B8:B7`）；口令 32 位随机，存根目录 `keystore.properties`（已 `.gitignore`，禁入库）并登记 `E:\UZML\WYZV.MD`；`build.gradle.kts` 改为读 properties / 环境变量 `CVGAI_STORE_*` / `CVGAI_KEY_*`，无硬编码回退。release APK 已用新密钥重签，apksigner 验证 v2 通过（9.9 MB）。明文 HTTP 收紧仍留待后续（仅本地 mock 用，见安全审查中风险）。
 
@@ -141,6 +141,6 @@ CVGAI（开源多 AI 协作 Android 平台）M0–M8 全部开发完成并通过
 | 2026-12-02 晚 | 新增 `RealChatFlowTest` 7 项 + `tools\a11y\run_instrumented.py`（停读屏跑测避假崩） | 7/7 PASS |
 | 2026-12-02 晚 | 全量回归：仪器测 30/30、九页巡检 11 页 PASS、语义快照 9 页 PASS、发声 PASS；release APK 重建 | BUILD SUCCESSFUL，v2 签名有效 |
 | 2026-12-02 晚 | 本轮全部改动本地提交 | `b699a0f`，13 文件，工作区干净；GitHub 未推（待风影点头） |
-| 2026-12-02 晚 | 风影拍板三件事落地：创建并推送 GitHub 公开仓库、重建正式签名密钥并移除源码硬编码口令、真机回归按决定跳过 | 公开仓库 https://github.com/e290657/CVGAI；release APK 用新密钥 v2 签名 apksigner 验证通过（9.9 MB） |
+| 2026-12-02 晚 | 风影拍板三件事落地：创建并推送 GitHub 公开仓库、重建正式签名密钥并移除源码硬编码口令、真机回归按决定跳过 | 公开仓库 https://github.com/pzfeng5/CVGAI；release APK 用新密钥 v2 签名 apksigner 验证通过（9.9 MB） |
 | 2026-12-02 深夜 | NO2 真机 + 小额 API 测试 | 12 页面状态 PASS；腾讯真机 `/models` 成功、真实回复 `OK`；AMD 4 token HTTP 200，成本 `$0.00000224`；发现流式结束误报“网络不可用” |
 | 2026-12-02 深夜 | 修复流式结束误报 + 设置页 VPN 分流帮助 | `OpenAiCompatibleAdapter` 跳过空/坏 SSE 帧、已有正文不判失败；`AppState` 成功优先；NO2 复验“回复完成”无网络错误；构建与 JVM 单测通过 |
